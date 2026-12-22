@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="referrer" content="no-referrer">
+<title>M3U8 Direktplayer</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="player.css">
+</head>
+<body class="idle">
+<video id="video" playsinline></video>
+
+<svg hidden>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4.5v-15L7 9zM15 8.3v7.4a4 4 0 0 0 0-7.4zM15 4.2v2.1a6 6 0 0 1 0 11.4v2.1a8 8 0 0 0 0-15.6z"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4.5v-15L7 9zM21.5 9.4 20.1 8l-2.3 2.3L15.5 8l-1.4 1.4 2.3 2.3-2.3 2.3 1.4 1.4 2.3-2.3 2.3 2.3 1.4-1.4-2.3-2.3z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 6h9v2H4zM17 6h3v2h-3zM14 4h2v6h-2zM4 11h3v2H4zM11 11h9v2h-9zM8 9h2v6H8zM4 16h9v2H4zM17 16h3v2h-3zM14 14h2v6h-2z"/></symbol>
+  <symbol id="i-pip" viewBox="0 0 24 24"><path d="M3 5h18v7h-2V7H5v10h6v2H3zM13 14h8v5h-8z"/></symbol>
+  <symbol id="i-tab" viewBox="0 0 24 24"><path d="M5 5h6v2H7v10h10v-4h2v6H5zM13 5h6v6h-2V8.400l-6.3 6.3-1.4-1.400L15.6 7H13z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5 3.5 10.5 9 16v-4h5a3.5 3.5 0 0 1 0 7H8v2h6a5.5 5.5 0 0 0 0-11H9z"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></symbol>
+</svg>
+
+<button id="big" class="center" aria-label="Abspielen" hidden><svg><use href="#i-play"/></svg></button>
+<button id="unmute" hidden><svg><use href="#i-mute"/></svg>Ton einschalten</button>
+<div id="spinner" class="center" role="status" aria-label="Lädt" hidden></div>
+<div id="message" role="alert" hidden><p></p><button id="retry">Erneut versuchen</button></div>
+<div id="toast" role="status" hidden></div>
+
+<div id="panel" hidden>
+  <label id="qualityRow">Qualität <select id="quality"></select></label>
+  <label id="audioRow">Tonspur <select id="audio"></select></label>
+  <label id="subsRow">Untertitel <select id="subs"></select></label>
+  <label id="speedRow">Tempo <select id="speed">
+    <option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>Normal</option>
+    <option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option>
+  </select></label>
+  <p id="stats"></p>
+</div>
+
+<div id="bar">
+  <input id="seek" type="range" min="0" max="1" step="any" value="0" aria-label="Position">
+  <div class="row">
+    <button id="play" title="Abspielen / Pause (Leertaste)"><svg><use href="#i-play"/></svg></button>
+    <button id="mute" title="Ton aus / an (M)"><svg><use href="#i-vol"/></svg></button>
+    <input id="volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Lautstärke">
+    <span id="time"></span>
+    <button id="live" title="Zum Live-Punkt springen" hidden>LIVE</button>
+    <span class="gap"></span>
+    <button id="restore" title="Zurück zum Original-Player" hidden><svg><use href="#i-back"/></svg></button>
+    <button id="popout" title="In eigenem Tab öffnen" hidden><svg><use href="#i-tab"/></svg></button>
+    <button id="settings" title="Qualität, Ton, Untertitel" aria-expanded="false"><svg><use href="#i-gear"/></svg></button>
+    <button id="pip" title="Bild im Bild (P)"><svg><use href="#i-pip"/></svg></button>
+    <button id="full" title="Vollbild (F)"><svg><use href="#i-full"/></svg></button>
+  </div>
+</div>
+
+<script src="vendor/hls.min.js"></script>
+<script src="player.js" type="module"></script>
+</body>
+</html>
